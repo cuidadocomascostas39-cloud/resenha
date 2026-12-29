@@ -12,6 +12,7 @@ jobs:
           java-version: '17'
       - name: Extrair, Colocar Ícone e Compilar
         run: |
+          sudo apt-get update && sudo apt-get install -y imagemagick
           unzip -q Resenha.zip -d projeto
           PROJ_DIR=$(find projeto -name "build.gradle*" -exec dirname {} \; | head -n 1)
           mkdir -p "$PROJ_DIR/app/src/main/res/mipmap-xxxhdpi"
