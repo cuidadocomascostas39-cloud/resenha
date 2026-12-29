@@ -10,10 +10,14 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Extrair e Compilar
+      - name: Extrair, Colocar Ícone e Compilar
         run: |
           unzip -q Resenha.zip -d projeto
-          cd projeto/Resenha || cd projeto
+          PROJ_DIR=$(find projeto -name "build.gradle*" -exec dirname {} \; | head -n 1)
+          mkdir -p "$PROJ_DIR/app/src/main/res/mipmap-xxxhdpi"
+          convert 062d6128d8d53ac0e836fc61f3cc84c4.jpg "$PROJ_DIR/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+          sed -i 's/<application/<application android:icon="@mipmap\/ic_launcher"/' "$PROJ_DIR/app/src/main/AndroidManifest.xml"
+          cd "$PROJ_DIR"
           chmod +x gradlew || gradle wrapper
           ./gradlew assembleDebug
       - name: Salvar APK
