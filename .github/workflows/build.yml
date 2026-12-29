@@ -1,0 +1,24 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Extrair e Compilar
+        run: |
+          unzip -q Resenha.zip -d projeto
+          cd projeto/Resenha || cd projeto
+          chmod +x gradlew || gradle wrapper
+          ./gradlew assembleDebug
+      - name: Salvar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Resenha-APK
+          path: "**/app-debug.apk"
+          
